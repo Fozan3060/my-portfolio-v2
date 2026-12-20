@@ -7,12 +7,12 @@ import {
   LuBriefcase,
   LuCalendarClock,
   LuCircleCheckBig,
+  LuFileText,
+  LuGitPullRequest,
   LuGraduationCap,
   LuLayers,
   LuMessagesSquare,
-  LuRocket,
-  LuTelescope,
-  LuUsers
+  LuTelescope
 } from 'react-icons/lu'
 import Logo from '../ui/Logo'
 import SectionHeading from '../ui/SectionHeading'
@@ -62,15 +62,15 @@ const currently = [
 ]
 
 const stats = [
-  { icon: LuUsers, value: 50, label: 'Satisfied Customers' },
-  { icon: LuCalendarClock, value: 4, label: 'Years Experience' },
-  { icon: LuRocket, value: 20, label: 'Websites Launched' },
-  { icon: LuCircleCheckBig, value: 20, label: 'Completed Projects' }
+  { icon: LuGitPullRequest, value: 200, label: 'Merged pull requests on MySolarGuy' },
+  { icon: LuCircleCheckBig, value: 3500, label: 'Automated tests on MySolarGuy' },
+  { icon: LuFileText, value: 50, label: 'Feature specs written before code' },
+  { icon: LuCalendarClock, value: 4, label: 'Years building software' }
 ]
 
 const CountUp = ({ value, start }: { value: number; start: boolean }) => {
   const spring = useSpring(0, { stiffness: 60, damping: 18 })
-  const rounded = useTransform(spring, (latest) => Math.round(latest))
+  const rounded = useTransform(spring, (latest) => Math.round(latest).toLocaleString('en-GB'))
 
   useEffect(() => {
     if (start) spring.set(value)
@@ -110,7 +110,7 @@ const AboutMe = () => {
                 'text-balance text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[2.6rem] xl:text-5xl 2xl:text-[3.4rem]'
               )}
             >
-              Crafting <span className='whitespace-nowrap text-custom-orange'>AI-powered</span> web applications with passion and precision
+              Building <span className='whitespace-nowrap text-custom-orange'>AI products</span> that real customers use and pay through
             </h2>
 
             <p {...reveal(storyInView, 120, 'mt-6 min-h-[5rem] max-w-2xl text-base leading-relaxed text-text2 sm:text-lg')}>

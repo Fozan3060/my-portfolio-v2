@@ -77,7 +77,7 @@ const ContactUs = () => {
     <Wrapper sectionId='contact'>
       <SectionWrapper>
         <Logo src='/assets/Logo2.png' classname='h-16 w-20 m-auto' />
-        <SectionHeading heading='Contact Us' />
+        <SectionHeading heading='Contact Me' />
 
         <div ref={ref} className='mx-auto grid max-w-7xl grid-cols-1 gap-4 xl:grid-cols-12'>
           <div {...reveal(isInView, 0, 'xl:col-span-5')}>

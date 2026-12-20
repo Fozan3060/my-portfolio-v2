@@ -32,17 +32,18 @@ const experience: Role[] = [
     date: 'Jun 2026 - Present',
     current: true,
     points: [
-      'Own the entire stack as the only engineer: Next.js and TypeScript on Vercel, a FastAPI modular monolith on Railway and PostgreSQL on Neon.',
-      'Architected and shipped MySolarGuy (mysolarguys.co.uk), a live AI solar advisor: Claude Sonnet runs the conversation and Claude Opus designs the system, with prompt caching that cut AI cost per conversation by about half.',
-      'Built the guardrails: the AI never types a price, every figure is computed in code from a versioned facts store, and 3,926 automated tests cover the platform.'
+      'Sole engineer and technical owner of MySolarGuy (mysolarguy.co.uk), a live UK solar product: an AI agent that reads a home\'s roof, designs and prices a solar system, and books a paid survey.',
+      'Designed a two-agent system on Claude tool use: a conversation agent (Sonnet) and a recommendation agent (Opus) that proposes panels per roof face while the application validates and prices every option in decimal arithmetic.',
+      'Built paid survey booking on Stripe Checkout and Cal.com across two Stripe accounts, with payment proven by Stripe\'s own record, idempotent webhooks, automatic refunds and daily reconciliation.',
+      'Cut time to the advisor\'s first sentence from 4.9 s to 2.9 s and AI cost per conversation from $0.39 to $0.17; 200+ merged pull requests and 3,500+ automated tests in five months.'
     ],
-    tags: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Claude', 'Prompt caching', 'AI agents']
+    tags: ['AI agents', 'Claude', 'Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Stripe']
   },
   {
     title: 'Full-Stack Developer',
     company: 'Freelance',
     workType: 'Remote',
-    date: 'Jun 2024 - Present',
+    date: 'Jun 2024 - Jun 2026',
     highlight: 'Failed deployments halved',
     points: [
       'Halved failed deployments on the DayOf event platform by introducing Playwright end-to-end coverage and GitHub Actions CI/CD.',
