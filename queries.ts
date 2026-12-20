@@ -1,7 +1,7 @@
 import { client } from './client'
 
 export const getPortfolioProjects = async () => {
-  return await client.fetch(`*[_type == "portfolio"] | order(_createdAt desc){
+  return await client.fetch(`*[_type == "portfolio"]{
     _id,
     projectName,
     category,

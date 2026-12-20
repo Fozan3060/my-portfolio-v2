@@ -14,7 +14,7 @@ import { SanityProject } from '@/types/sanity'
 type FilterCategory = 'all' | 'ai' | 'fullstack'
 
 // Sanity has no ordering field, so lead with the strongest work; anything new goes last.
-const FEATURED_ORDER = ['Persona AI', 'Career Coach AI', 'DayOf', 'ShoutOut', 'Merchantra', 'Creative Squad']
+const FEATURED_ORDER = ['MySolarGuy', 'Persona AI', 'Career Coach AI', 'DayOf', 'ShoutOut', 'Merchantra', 'Creative Squad']
 
 const isAiProject = (project: SanityProject) => project.category.toLowerCase().includes('ai')
 
