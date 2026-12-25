@@ -14,7 +14,10 @@ import { SanityProject } from '@/types/sanity'
 type FilterCategory = 'all' | 'ai' | 'fullstack'
 
 // Sanity has no ordering field, so lead with the strongest work; anything new goes last.
-const FEATURED_ORDER = ['MySolarGuy', 'Persona AI', 'Career Coach AI', 'DayOf', 'ShoutOut', 'Merchantra', 'Creative Squad']
+const FEATURED_ORDER = ['MySolarGuy', 'Career Coach AI', 'DayOf', 'ShoutOut', 'Merchantra', 'Creative Squad']
+
+// Still in Sanity, but its live demo no longer starts a session.
+const HIDDEN = ['Persona AI']
 
 const isAiProject = (project: SanityProject) => project.category.toLowerCase().includes('ai')
 
@@ -29,7 +32,7 @@ const Portfolio = () => {
   const { ref, isInView } = useInView<HTMLDivElement>(0.2, true)
 
   useEffect(() => {
-    getPortfolioProjects().then((data: SanityProject[]) => setProjects([...data].sort((a, b) => rank(a) - rank(b))))
+    getPortfolioProjects().then((data: SanityProject[]) => setProjects(data.filter((project) => !HIDDEN.includes(project.projectName)).sort((a, b) => rank(a) - rank(b))))
   }, [])
 
   const filters = useMemo(
