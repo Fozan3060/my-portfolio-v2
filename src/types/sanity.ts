@@ -6,6 +6,7 @@ export type SanityProject = {
   image: string
   skills: string[]
   link: string
+  video?: string
 }
 
 export type SanityHero = {

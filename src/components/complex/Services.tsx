@@ -22,7 +22,7 @@ const offerings: Offering[] = [
     icon: LuBrainCircuit,
     title: 'AI products',
     description: 'LLM features, retrieval over vector search, agentic pipelines and multi-agent systems, built into real products.',
-    builtIn: ['MySolarGuy at Ralico', 'Career Coach AI']
+    builtIn: ['MySolarGuy at Ralico', 'Taughtby', 'Career Coach AI']
   },
   {
     icon: LuLayers,

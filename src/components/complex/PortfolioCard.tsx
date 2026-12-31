@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react'
 import Image from 'next/image'
-import { LuArrowUpRight, LuExpand } from 'react-icons/lu'
+import { LuArrowUpRight, LuExpand, LuPlay } from 'react-icons/lu'
 import PortfolioModal from '../compound/PortfolioModal'
 import useInView from '@/hooks/useInView'
 import { SanityProject } from '@/types/sanity'
-import { urlFor } from '@/sanity/lib/image'
+import { projectImage } from '@/lib/projects'
 import { hostOf } from '@/lib/url'
 
 type Props = {
@@ -38,7 +38,7 @@ const PortfolioCard = ({ project }: Props) => {
           className='relative block aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl border border-white/5 bg-background'
         >
           <Image
-            src={urlFor(project.image).width(1200).url()}
+            src={projectImage(project.image, 1200)}
             alt={project.projectName}
             fill
             sizes='(min-width: 768px) 50vw, 100vw'
@@ -79,8 +79,8 @@ const PortfolioCard = ({ project }: Props) => {
               onClick={() => setIsOpen(true)}
               className='inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-text3 transition-colors duration-300 hover:border-white/20 hover:text-white'
             >
-              <LuExpand aria-hidden size={15} />
-              Details
+              {project.video ? <LuPlay aria-hidden size={15} /> : <LuExpand aria-hidden size={15} />}
+              {project.video ? 'Watch video' : 'Details'}
             </button>
             {project.link && <span className='ml-auto hidden text-xs text-text2 sm:inline'>{hostOf(project.link)}</span>}
           </div>
@@ -96,6 +96,7 @@ const PortfolioCard = ({ project }: Props) => {
         link={project.link}
         name={project.projectName}
         img={project.image}
+        video={project.video}
       />
     </>
   )
